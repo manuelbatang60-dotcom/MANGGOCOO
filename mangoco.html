@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MANGGOCO | Taste the Gold of MANGGOCO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FBF4E4;
+      --bg-card: #FFFDF8;
+      --mango-yellow: #F7B519;
+      --mango-deep: #E58E17;
+      --spicy-orange: #FF6B2B;
+      --spicy-red: #D93829;
+      --espresso: #3B1F14;
+      --espresso-soft: #6A4637;
+      --mint-badge: #B9E2A8;
+      --border-thick: 2.5px solid var(--espresso);
+      --shadow-hard: 0 4px 0 var(--espresso);
+      --shadow-frame: 8px 9px 0 var(--espresso);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(rgba(59, 31, 20, 0.11) 1.25px, transparent 1.25px);
+      background-size: 22px 22px;
+      color: var(--espresso);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand-name, .nav-pill, .btn-retro {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* HEADER / NAV */
+    header {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--espresso);
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #FFD24C, var(--mango-deep));
+      border: var(--border-thick);
+      box-shadow: 0 2px 0 var(--espresso);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+    }
+
+    .brand-name {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-card);
+      color: var(--espresso);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: var(--border-thick);
+      box-shadow: 0 3px 0 var(--espresso);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      background: var(--mango-yellow);
+      transform: translateY(-2px);
+    }
+
+    .cart-pill {
+      background: var(--mango-yellow);
+      cursor: pointer;
+      gap: 6px;
+    }
+
+    .cart-count {
+      background: var(--espresso);
+      color: var(--bg-cream);
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* MAIN CONTAINER */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 24px 72px;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.02fr 1.08fr;
+      align-items: center;
+      gap: 42px;
+      padding: 26px 0 68px;
+    }
+
+    .eyebrow-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-card);
+      color: var(--espresso-soft);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 2px solid rgba(59, 31, 20, 0.28);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 5.2vw, 4.35rem);
+      line-height: 1.03;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 26px;
+    }
+
+    .hero h1 .gold-word {
+      color: var(--mango-deep);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-retro {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: var(--border-thick);
+      box-shadow: var(--shadow-hard);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-retro:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--espresso);
+    }
+
+    .btn-gold {
+      background: var(--mango-yellow);
+      color: var(--espresso);
+    }
+
+    .btn-gold:hover {
+      background: #ffbe26;
+      transform: translateY(-2px);
+    }
+
+    .btn-white {
+      background: var(--bg-card);
+      color: var(--espresso);
+    }
+
+    .btn-white:hover {
+      background: #fff3d6;
+      transform: translateY(-2px);
+    }
+
+    /* FRAMED PHOTO CARD */
+    .photo-frame-wrap {
+      position: relative;
+      padding: 12px;
+    }
+
+    .photo-frame {
+      background: var(--mango-yellow);
+      border: 3px solid var(--espresso);
+      border-radius: 28px;
+      padding: 12px;
+      box-shadow: var(--shadow-frame);
+      position: relative;
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 2px solid var(--espresso);
+      background: #FFFDF8;
+    }
+
+    .photo-slot-placeholder {
+      height: 360px;
+      border-radius: 18px;
+      border: 2.5px dashed var(--espresso);
+      background: #FFFDF8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+      padding: 20px;
+      text-align: center;
+      color: var(--espresso-soft);
+      font-weight: 700;
+    }
+
+    .sticker-top-left {
+      position: absolute;
+      top: -12px;
+      left: -10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--mint-badge);
+      border: var(--border-thick);
+      box-shadow: 0 3px 0 var(--espresso);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      z-index: 2;
+    }
+
+    .sticker-bottom-right {
+      position: absolute;
+      bottom: -14px;
+      right: -10px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--mango-yellow);
+      border: var(--border-thick);
+      box-shadow: 0 3px 0 var(--espresso);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      z-index: 2;
+    }
+
+    /* SECTIONS */
+    .section-block {
+      padding: 52px 0;
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+      color: var(--espresso);
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--espresso-soft);
+      font-weight: 600;
+    }
+
+    /* BUY / PRODUCTS GRID (2 FLAVORS ONLY: ORIGINAL & SPICY) */
+    .buy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(280px, 1fr));
+      gap: 26px;
+    }
+
+    .flavor-card {
+      background: var(--bg-card);
+      border: 3px solid var(--espresso);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: var(--shadow-frame);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .flavor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tag-chip {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--espresso);
+    }
+
+    .chip-orig {
+      background: var(--mango-yellow);
+      color: var(--espresso);
+    }
+
+    .chip-spicy {
+      background: var(--spicy-orange);
+      color: #fff;
+    }
+
+    /* LAGAYAN NG PICTURE PARA SA BAWAT FLAVOR */
+    .flavor-photo-box {
+      margin-top: 14px;
+      border-radius: 18px;
+      border: 2.5px solid var(--espresso);
+      background: var(--bg-cream);
+      overflow: hidden;
+      height: 220px;
+      position: relative;
+    }
+
+    .flavor-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .flavor-photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px;
+      text-align: center;
+      color: var(--espresso-soft);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 2px dashed rgba(59, 31, 20, 0.35);
+      border-radius: 16px;
+    }
+
+    .flavor-card h3 {
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+    }
+
+    .flavor-card p {
+      color: var(--espresso-soft);
+      font-size: 0.95rem;
+    }
+
+    .price-qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 2px dashed rgba(59, 31, 20, 0.25);
+    }
+
+    .price-tag {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--espresso);
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-cream);
+      border: 2px solid var(--espresso);
+      border-radius: 999px;
+      padding: 2px 6px;
+      gap: 8px;
+    }
+
+    .qty-stepper button {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid var(--espresso);
+      background: var(--bg-card);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qty-stepper button:hover {
+      background: var(--mango-yellow);
+    }
+
+    /* ABOUT SECTION */
+    .about-card {
+      background: var(--bg-card);
+      border: 3px solid var(--espresso);
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: var(--shadow-frame);
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .mini-box {
+      background: var(--bg-cream);
+      border: 2px solid var(--espresso);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .mini-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .mini-box p {
+      font-size: 0.92rem;
+      color: var(--espresso-soft);
+    }
+
+    /* OFFICIAL PAGE / SOCIAL MEDIA */
+    .links-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .social-box {
+      display: block;
+      text-decoration: none;
+      color: var(--espresso);
+      background: var(--bg-card);
+      border: 2.5px solid var(--espresso);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow-hard);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .social-box:hover {
+      background: #fff4d2;
+      transform: translateY(-3px);
+    }
+
+    .social-box strong {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* CART DRAWER */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 31, 20, 0.45);
+      display: none;
+      justify-content: flex-end;
+      z-index: 200;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 390px;
+      height: 100%;
+      background: var(--bg-cream);
+      border-left: 3px solid var(--espresso);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed rgba(59, 31, 20, 0.3);
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--espresso);
+      background: var(--bg-card);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .drawer-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .drawer-item {
+      background: var(--bg-card);
+      border: 2px solid var(--espresso);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .remove-chip {
+      background: #ffe1dc;
+      color: var(--spicy-red);
+      border: 1.5px solid var(--espresso);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .drawer-foot {
+      border-top: 2px dashed rgba(59, 31, 20, 0.3);
+      padding-top: 16px;
+    }
+
+    .drawer-total {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding-top: 14px;
+      }
+      .buy-grid {
+        grid-template-columns: 1fr;
+      }
+      .photo-frame img,
+      .photo-slot-placeholder {
+        height: 290px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header>
+    <a href="#home" class="brand-link">
+      <span class="brand-icon">🥭</span>
+      <span class="brand-name">MANGGOCO</span>
+    </a>
+
+    <nav class="nav-group">
+      <a href="#home" class="nav-pill">HOME</a>
+      <a href="#about" class="nav-pill">ABOUT</a>
+      <a href="#buy" class="nav-pill">BUY</a>
+      <a href="#official-page" class="nav-pill">OFFICIAL PAGE</a>
+      <button type="button" class="nav-pill cart-pill" onclick="toggleDrawer()">
+        🛒 CART <span class="cart-count" id="cart-badge">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+      <div>
+        <div class="eyebrow-badge">✨ Order online</div>
+        <h1>Taste the <span class="gold-word">gold</span><br />of MANGGOCO.</h1>
+        <div class="hero-actions">
+          <a href="#buy" class="btn-retro btn-gold">Order now</a>
+          <a href="#about" class="btn-retro btn-white">About us</a>
+        </div>
+      </div>
+
+      <div class="photo-frame-wrap">
+        <div class="sticker-top-left">🌿</div>
+        <div class="photo-frame">
+          <!-- LAGAYAN NG HERO PICTURE: Palitan ang src="" ng file name o link ng picture mo -->
+          <img
+            src=""
+            alt="MANGGOCO hero photo"
+            onload="this.style.display='block'; document.getElementById('hero-pic-slot').style.display='none';"
+            onerror="this.style.display='none'; document.getElementById('hero-pic-slot').style.display='flex';"
+            style="display:none;"
+          />
+          <div id="hero-pic-slot" class="photo-slot-placeholder">
+            <span style="font-size:1.8rem;">🥭</span>
+            <span>Lagayan ng Hero Picture</span>
+            <small style="font-weight:600;">Ilagay ang image file/link sa &lt;img src="..."&gt;</small>
+          </div>
+        </div>
+        <div class="sticker-bottom-right">⭐</div>
+      </div>
+    </section>
+
+    <!-- BUY SECTION (2 FLAVORS LANG: ORIGINAL AT SPICY) -->
+    <section id="buy" class="section-block">
+      <div class="section-head">
+        <h2>Pick Your MANGGOCO Flavor</h2>
+        <p>Dalawang flavors lang: Original at Spicy.</p>
+      </div>
+
+      <div class="buy-grid">
+        <!-- FLAVOR 1: ORIGINAL -->
+        <article class="flavor-card">
+          <div>
+            <div class="flavor-top">
+              <span class="tag-chip chip-orig">ORIGINAL</span>
+              <span style="font-weight:700; font-size:0.85rem;">Sweet &amp; Creamy</span>
+            </div>
+
+            <!-- LAGAYAN NG PICTURE PARA SA ORIGINAL -->
+            <div class="flavor-photo-box">
+              <img
+                src=""
+                alt="MANGGOCO Original photo"
+                onload="this.style.display='block'; document.getElementById('orig-pic-slot').style.display='none';"
+                onerror="this.style.display='none'; document.getElementById('orig-pic-slot').style.display='flex';"
+                style="display:none;"
+              />
+              <div id="orig-pic-slot" class="flavor-photo-placeholder">
+                <span>Lagayan ng Picture (Original)</span>
+                <small style="font-weight:600;">Palitan ang src="" ng picture mo</small>
+              </div>
+            </div>
+
+            <h3 style="margin-top:14px;">MANGGOCO Original</h3>
+            <p>Classic sweet mango-coconut flavor na swak sa panlasa ng lahat.</p>
+          </div>
+
+          <div>
+            <div class="price-qty-row">
+              <span class="price-tag">₱85</span>
+              <div class="qty-stepper">
+                <button type="button" onclick="adjustQty('original', -1)">−</button>
+                <span id="qty-original" style="font-weight:800; min-width:16px; text-align:center;">1</span>
+                <button type="button" onclick="adjustQty('original', 1)">+</button>
+              </div>
+            </div>
+            <button type="button" class="btn-retro btn-gold" style="width:100%; margin-top:14px;" onclick="addItem('MANGGOCO Original', 85, 'original')">
+              Add Original to Cart
+            </button>
+          </div>
+        </article>
+
+        <!-- FLAVOR 2: SPICY -->
+        <article class="flavor-card">
+          <div>
+            <div class="flavor-top">
+              <span class="tag-chip chip-spicy">SPICY</span>
+              <span style="font-weight:700; font-size:0.85rem;">Sweet + Chili Kick</span>
+            </div>
+
+            <!-- LAGAYAN NG PICTURE PARA SA SPICY -->
+            <div class="flavor-photo-box">
+              <img
+                src=""
+                alt="MANGGOCO Spicy photo"
+                onload="this.style.display='block'; document.getElementById('spicy-pic-slot').style.display='none';"
+                onerror="this.style.display='none'; document.getElementById('spicy-pic-slot').style.display='flex';"
+                style="display:none;"
+              />
+              <div id="spicy-pic-slot" class="flavor-photo-placeholder">
+                <span>Lagayan ng Picture (Spicy)</span>
+                <small style="font-weight:600;">Palitan ang src="" ng picture mo</small>
+              </div>
+            </div>
+
+            <h3 style="margin-top:14px;">MANGGOCO Spicy</h3>
+            <p>Tamang tamis na may anghang kick para sa mga mahilig sa spicy.</p>
+          </div>
+
+          <div>
+            <div class="price-qty-row">
+              <span class="price-tag">₱90</span>
+              <div class="qty-stepper">
+                <button type="button" onclick="adjustQty('spicy', -1)">−</button>
+                <span id="qty-spicy" style="font-weight:800; min-width:16px; text-align:center;">1</span>
+                <button type="button" onclick="adjustQty('spicy', 1)">+</button>
+              </div>
+            </div>
+            <button type="button" class="btn-retro btn-white" style="width:100%; margin-top:14px; background:#ffe7c2;" onclick="addItem('MANGGOCO Spicy', 90, 'spicy')">
+              Add Spicy to Cart
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section-block">
+      <div class="about-card">
+        <div class="section-head" style="margin-bottom:12px;">
+          <h2>About MANGGOCO</h2>
+          <p>Gawa sa mango at coconut blend—available sa Original at Spicy.</p>
+        </div>
+
+        <div class="about-features">
+          <div class="mini-box">
+            <h3>🥭 Golden Mango</h3>
+            <p>Matamis at masarap na mango flavor sa bawat tikim.</p>
+          </div>
+          <div class="mini-box">
+            <h3>✨ Creamy Blend</h3>
+            <p>Smooth at malinamnam na timpla na bagay sa snack time.</p>
+          </div>
+          <div class="mini-box">
+            <h3>🌶️ Original &amp; Spicy</h3>
+            <p>Pumili sa sweet Original o may anghang na Spicy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFFICIAL PAGE / SOCIAL MEDIA -->
+    <section id="official-page" class="section-block">
+      <div class="section-head">
+        <h2>Official Page &amp; Socials</h2>
+        <p>Bisitahin ang official page at social accounts ng MANGGOCO.</p>
+      </div>
+
+      <div class="links-row">
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-box">
+          <strong>📘 Facebook Official Page</strong>
+          <span style="color:var(--espresso-soft); font-size:0.9rem;">@ManggocoOfficial</span>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-box">
+          <strong>📸 Instagram</strong>
+          <span style="color:var(--espresso-soft); font-size:0.9rem;">@manggoco.ph</span>
+        </a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-box">
+          <strong>🎵 TikTok</strong>
+          <span style="color:var(--espresso-soft); font-size:0.9rem;">@manggoco.treats</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- CART DRAWER -->
+  <div class="drawer-backdrop" id="drawer-backdrop" onclick="if(event.target.id==='drawer-backdrop') toggleDrawer()">
+    <aside class="drawer-panel">
+      <div>
+        <div class="drawer-head">
+          <h3 style="font-size:1.3rem;">🛒 Your MANGGOCO Cart</h3>
+          <button type="button" class="close-btn" onclick="toggleDrawer()">✕</button>
+        </div>
+        <div class="drawer-list" id="drawer-list">
+          <p style="text-align:center; color:var(--espresso-soft); margin-top:32px; font-weight:600;">
+            Wala pang laman ang cart mo. Pumili ng Original o Spicy!
+          </p>
+        </div>
+      </div>
+
+      <div class="drawer-foot">
+        <div class="drawer-total">
+          <span>Total:</span>
+          <span id="drawer-total">₱0</span>
+        </div>
+        <button type="button" class="btn-retro btn-gold" style="width:100%;" onclick="placeOrder()">
+          Order Now
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const qtyMap = { original: 1, spicy: 1 };
+    let cartItems = [];
+
+    function adjustQty(flavor, delta) {
+      qtyMap[flavor] = Math.max(1, qtyMap[flavor] + delta);
+      document.getElementById(`qty-${flavor}`).textContent = qtyMap[flavor];
+    }
+
+    function addItem(name, price, flavor) {
+      const qty = qtyMap[flavor];
+      const existing = cartItems.find(item => item.name === name);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cartItems.push({ name, price, qty });
+      }
+      qtyMap[flavor] = 1;
+      document.getElementById(`qty-${flavor}`).textContent = 1;
+      renderCart();
+      toggleDrawer(true);
+    }
+
+    function removeItem(index) {
+      cartItems.splice(index, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const list = document.getElementById('drawer-list');
+      const badge = document.getElementById('cart-badge');
+      const totalEl = document.getElementById('drawer-total');
+
+      const totalQty = cartItems.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = cartItems.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      badge.textContent = totalQty;
+      totalEl.textContent = `₱${totalPrice}`;
+
+      if (!cartItems.length) {
+        list.innerHTML = `<p style="text-align:center; color:var(--espresso-soft); margin-top:32px; font-weight:600;">Wala pang laman ang cart mo. Pumili ng Original o Spicy!</p>`;
+        return;
+      }
+
+      list.innerHTML = cartItems.map((item, i) => `
+        <div class="drawer-item">
+          <div>
+            <div style="font-family:'Fredoka',sans-serif; font-weight:600;">${item.name}</div>
+            <div style="font-size:0.88rem; color:var(--espresso-soft); font-weight:700;">${item.qty} × ₱${item.price} = ₱${item.qty * item.price}</div>
+          </div>
+          <button type="button" class="remove-chip" onclick="removeItem(${i})">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    function toggleDrawer(forceOpen = null) {
+      const backdrop = document.getElementById('drawer-backdrop');
+      if (forceOpen === true) {
+        backdrop.classList.add('open');
+      } else {
+        backdrop.classList.toggle('open');
+      }
+    }
+
+    function placeOrder() {
+      if (!cartItems.length) {
+        alert('Mag-add muna ng Original o Spicy MANGGOCO sa cart.');
+        return;
+      }
+      const summary = cartItems.map(i => `${i.qty}x ${i.name}`).join(', ');
+      const total = document.getElementById('drawer-total').textContent;
+      alert(`Order Summary:\n${summary}\nTotal: ${total}\n\nSalamat sa pag-order sa MANGGOCO!`);
+      cartItems = [];
+      renderCart();
+      toggleDrawer(false);
+    }
+  </script>
+</body>
+</html>
