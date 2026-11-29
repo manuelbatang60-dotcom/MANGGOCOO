@@ -18,6 +18,7 @@
       --espresso: #3B1F14;
       --espresso-soft: #6A4637;
       --mint-badge: #B9E2A8;
+      --gcash-blue: #007DFE;
       --border-thick: 2.5px solid var(--espresso);
       --shadow-hard: 0 4px 0 var(--espresso);
       --shadow-frame: 8px 9px 0 var(--espresso);
@@ -62,6 +63,7 @@
       gap: 10px;
       text-decoration: none;
       color: var(--espresso);
+      cursor: pointer;
     }
 
     .brand-icon {
@@ -104,6 +106,7 @@
       border: var(--border-thick);
       box-shadow: 0 3px 0 var(--espresso);
       transition: transform 0.15s ease, background 0.15s ease;
+      cursor: pointer;
     }
 
     .nav-pill:hover {
@@ -113,7 +116,6 @@
 
     .cart-pill {
       background: var(--mango-yellow);
-      cursor: pointer;
       gap: 6px;
     }
 
@@ -131,6 +133,14 @@
       max-width: 1180px;
       margin: 0 auto;
       padding: 16px 24px 72px;
+    }
+
+    /* TAB / VIEW SWITCHING */
+    .view-section {
+      display: none;
+    }
+    .view-section.active {
+      display: block;
     }
 
     /* HERO SECTION */
@@ -292,7 +302,7 @@
       font-weight: 600;
     }
 
-    /* BUY / PRODUCTS GRID (2 FLAVORS ONLY: ORIGINAL & SPICY) */
+    /* BUY / PRODUCTS GRID */
     .buy-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(280px, 1fr));
@@ -466,98 +476,227 @@
       margin-bottom: 4px;
     }
 
-    /* CART DRAWER */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(59, 31, 20, 0.45);
-      display: none;
-      justify-content: flex-end;
-      z-index: 200;
+    /* CHECKOUT TAB / PAGE */
+    .checkout-wrapper {
+      padding: 20px 0 40px;
     }
 
-    .drawer-backdrop.open {
+    .checkout-topbar {
       display: flex;
-    }
-
-    .drawer-panel {
-      width: 100%;
-      max-width: 390px;
-      height: 100%;
-      background: var(--bg-cream);
-      border-left: 3px solid var(--espresso);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .drawer-head {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding-bottom: 14px;
-      border-bottom: 2px dashed rgba(59, 31, 20, 0.3);
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
     }
 
-    .close-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 2px solid var(--espresso);
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .checkout-card {
       background: var(--bg-card);
-      font-weight: 800;
+      border: 3px solid var(--espresso);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow-frame);
+    }
+
+    .checkout-card h2 {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+    }
+
+    .checkout-sub {
+      color: var(--espresso-soft);
+      font-size: 0.94rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 7px;
+      color: var(--espresso);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 2.5px solid var(--espresso);
+      background: var(--bg-cream);
+      color: var(--espresso);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      outline: none;
+      transition: background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-control:focus {
+      background: #FFFDF8;
+      box-shadow: 0 3px 0 var(--espresso);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 92px;
+    }
+
+    /* PAYMENT METHOD PILLS */
+    .payment-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .pay-option {
+      position: relative;
       cursor: pointer;
     }
 
-    .drawer-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px 0;
+    .pay-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pay-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 2.5px solid var(--espresso);
+      background: var(--bg-cream);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .pay-option input[type="radio"]:checked + .pay-box {
+      background: var(--mango-yellow);
+      box-shadow: 0 4px 0 var(--espresso);
+      transform: translateY(-2px);
+    }
+
+    .gcash-info-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2px solid var(--espresso);
+      background: #EAF4FF;
+      color: var(--espresso);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .gcash-info-box.visible {
+      display: block;
+    }
+
+    /* ORDER SUMMARY LIST IN CHECKOUT */
+    .summary-items {
       display: flex;
       flex-direction: column;
       gap: 12px;
+      margin-bottom: 18px;
     }
 
-    .drawer-item {
-      background: var(--bg-card);
-      border: 2px solid var(--espresso);
-      border-radius: 16px;
-      padding: 12px 14px;
+    .summary-item-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 2px solid var(--espresso);
+      background: var(--bg-cream);
     }
 
-    .remove-chip {
-      background: #ffe1dc;
-      color: var(--spicy-red);
+    .summary-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
       border: 1.5px solid var(--espresso);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.78rem;
+      background: var(--bg-card);
       font-weight: 800;
       cursor: pointer;
     }
 
-    .drawer-foot {
+    .summary-total-box {
       border-top: 2px dashed rgba(59, 31, 20, 0.3);
-      padding-top: 16px;
-    }
-
-    .drawer-total {
+      padding-top: 14px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.3rem;
-      margin-bottom: 14px;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    /* RECEIPT MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 31, 20, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 300;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .receipt-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-card);
+      border: 3px solid var(--espresso);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow-frame);
+    }
+
+    .receipt-details {
+      background: var(--bg-cream);
+      border: 2px solid var(--espresso);
+      border-radius: 18px;
+      padding: 16px;
+      margin: 16px 0 20px;
+      font-size: 0.92rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     @media (max-width: 860px) {
-      .hero {
+      .hero,
+      .checkout-grid {
         grid-template-columns: 1fr;
-        gap: 32px;
-        padding-top: 14px;
+        gap: 28px;
       }
       .buy-grid {
         grid-template-columns: 1fr;
@@ -572,205 +711,298 @@
 
   <!-- TOP NAVIGATION -->
   <header>
-    <a href="#home" class="brand-link">
+    <a onclick="switchTab('store', 'home')" class="brand-link">
       <span class="brand-icon">🥭</span>
       <span class="brand-name">MANGGOCO</span>
     </a>
 
     <nav class="nav-group">
-      <a href="#home" class="nav-pill">HOME</a>
-      <a href="#about" class="nav-pill">ABOUT</a>
-      <a href="#buy" class="nav-pill">BUY</a>
-      <a href="#official-page" class="nav-pill">OFFICIAL PAGE</a>
-      <button type="button" class="nav-pill cart-pill" onclick="toggleDrawer()">
-        🛒 CART <span class="cart-count" id="cart-badge">0</span>
+      <button type="button" class="nav-pill" onclick="switchTab('store', 'home')">HOME</button>
+      <button type="button" class="nav-pill" onclick="switchTab('store', 'about')">ABOUT</button>
+      <button type="button" class="nav-pill" onclick="switchTab('store', 'buy')">BUY</button>
+      <button type="button" class="nav-pill" onclick="switchTab('store', 'official-page')">OFFICIAL PAGE</button>
+      <button type="button" class="nav-pill cart-pill" onclick="switchTab('checkout')">
+        🛒 CHECKOUT <span class="cart-count" id="cart-badge">0</span>
       </button>
     </nav>
   </header>
 
   <main>
-    <!-- HERO SECTION -->
-    <section id="home" class="hero">
-      <div>
-        <div class="eyebrow-badge">✨ Order online</div>
-        <h1>Taste the <span class="gold-word">gold</span><br />of MANGGOCO.</h1>
-        <div class="hero-actions">
-          <a href="#buy" class="btn-retro btn-gold">Order now</a>
-          <a href="#about" class="btn-retro btn-white">About us</a>
-        </div>
-      </div>
-
-      <div class="photo-frame-wrap">
-        <div class="sticker-top-left">🌿</div>
-        <div class="photo-frame">
-          <!-- Kapag in-upload mo ang manggoco.jpg sa repo, yun ang lalabas; kung wala pa, ang MANGGOCO jars graphic ang lalabas -->
-          <img
-            id="hero-img"
-            src="manggoco.jpg"
-            alt="MANGGOCO Jars"
-            onerror="setFallbackArt(this, 'hero')"
-          />
-        </div>
-        <div class="sticker-bottom-right">⭐</div>
-      </div>
-    </section>
-
-    <!-- BUY SECTION (2 FLAVORS LANG: ORIGINAL AT SPICY) -->
-    <section id="buy" class="section-block">
-      <div class="section-head">
-        <h2>Pick Your MANGGOCO Flavor</h2>
-        <p>Dalawang flavors lang: Original at Spicy.</p>
-      </div>
-
-      <div class="buy-grid">
-        <!-- FLAVOR 1: ORIGINAL -->
-        <article class="flavor-card">
-          <div>
-            <div class="flavor-top">
-              <span class="tag-chip chip-orig">ORIGINAL</span>
-              <span style="font-weight:700; font-size:0.85rem;">Sweet &amp; Creamy</span>
-            </div>
-
-            <div class="flavor-photo-box">
-              <img
-                id="orig-img"
-                src="original.jpg"
-                alt="MANGGOCO Original Jar"
-                onerror="setFallbackArt(this, 'original')"
-              />
-            </div>
-
-            <h3 style="margin-top:14px;">MANGGOCO Original</h3>
-            <p>Classic sweet mango-coconut flavor na swak sa panlasa ng lahat.</p>
+    <!-- ==================== TAB 1: STORE VIEW ==================== -->
+    <div id="store-view" class="view-section active">
+      <!-- HERO SECTION -->
+      <section id="home" class="hero">
+        <div>
+          <div class="eyebrow-badge">✨ Order online</div>
+          <h1>Taste the <span class="gold-word">gold</span><br />of MANGGOCO.</h1>
+          <div class="hero-actions">
+            <a href="#buy" class="btn-retro btn-gold">Order now</a>
+            <a href="#about" class="btn-retro btn-white">About us</a>
           </div>
+        </div>
 
-          <div>
-            <div class="price-qty-row">
-              <span class="price-tag">₱85</span>
-              <div class="qty-stepper">
-                <button type="button" onclick="adjustQty('original', -1)">−</button>
-                <span id="qty-original" style="font-weight:800; min-width:16px; text-align:center;">1</span>
-                <button type="button" onclick="adjustQty('original', 1)">+</button>
+        <div class="photo-frame-wrap">
+          <div class="sticker-top-left">🌿</div>
+          <div class="photo-frame">
+            <img
+              id="hero-img"
+              src="manggoco.jpg"
+              alt="MANGGOCO Jars"
+              onerror="setFallbackArt(this, 'hero')"
+            />
+          </div>
+          <div class="sticker-bottom-right">⭐</div>
+        </div>
+      </section>
+
+      <!-- BUY SECTION (2 FLAVORS: ORIGINAL & SPICY) -->
+      <section id="buy" class="section-block">
+        <div class="section-head">
+          <h2>Pick Your MANGGOCO Flavor</h2>
+          <p>Pumili ng flavor at i-click ang Add to Cart para pumunta sa order form.</p>
+        </div>
+
+        <div class="buy-grid">
+          <!-- FLAVOR 1: ORIGINAL -->
+          <article class="flavor-card">
+            <div>
+              <div class="flavor-top">
+                <span class="tag-chip chip-orig">ORIGINAL</span>
+                <span style="font-weight:700; font-size:0.85rem;">Sweet &amp; Creamy</span>
               </div>
-            </div>
-            <button type="button" class="btn-retro btn-gold" style="width:100%; margin-top:14px;" onclick="addItem('MANGGOCO Original', 85, 'original')">
-              Add Original to Cart
-            </button>
-          </div>
-        </article>
 
-        <!-- FLAVOR 2: SPICY -->
-        <article class="flavor-card">
-          <div>
-            <div class="flavor-top">
-              <span class="tag-chip chip-spicy">SPICY</span>
-              <span style="font-weight:700; font-size:0.85rem;">Sweet + Chili Kick</span>
-            </div>
-
-            <div class="flavor-photo-box">
-              <img
-                id="spicy-img"
-                src="spicy.jpg"
-                alt="MANGGOCO Spicy Jar"
-                onerror="setFallbackArt(this, 'spicy')"
-              />
-            </div>
-
-            <h3 style="margin-top:14px;">MANGGOCO Spicy</h3>
-            <p>Tamang tamis na may anghang kick para sa mga mahilig sa spicy.</p>
-          </div>
-
-          <div>
-            <div class="price-qty-row">
-              <span class="price-tag">₱90</span>
-              <div class="qty-stepper">
-                <button type="button" onclick="adjustQty('spicy', -1)">−</button>
-                <span id="qty-spicy" style="font-weight:800; min-width:16px; text-align:center;">1</span>
-                <button type="button" onclick="adjustQty('spicy', 1)">+</button>
+              <div class="flavor-photo-box">
+                <img
+                  id="orig-img"
+                  src="original.jpg"
+                  alt="MANGGOCO Original Jar"
+                  onerror="setFallbackArt(this, 'original')"
+                />
               </div>
+
+              <h3 style="margin-top:14px;">MANGGOCO Original</h3>
+              <p>Classic sweet mango-coconut flavor na swak sa panlasa ng lahat.</p>
             </div>
-            <button type="button" class="btn-retro btn-white" style="width:100%; margin-top:14px; background:#ffe7c2;" onclick="addItem('MANGGOCO Spicy', 90, 'spicy')">
-              Add Spicy to Cart
-            </button>
-          </div>
-        </article>
-      </div>
-    </section>
 
-    <!-- ABOUT SECTION -->
-    <section id="about" class="section-block">
-      <div class="about-card">
-        <div class="section-head" style="margin-bottom:12px;">
-          <h2>About MANGGOCO</h2>
-          <p>Gawa sa mango at coconut blend—available sa Original at Spicy.</p>
+            <div>
+              <div class="price-qty-row">
+                <span class="price-tag">₱85</span>
+                <div class="qty-stepper">
+                  <button type="button" onclick="adjustQty('original', -1)">−</button>
+                  <span id="qty-original" style="font-weight:800; min-width:16px; text-align:center;">1</span>
+                  <button type="button" onclick="adjustQty('original', 1)">+</button>
+                </div>
+              </div>
+              <button type="button" class="btn-retro btn-gold" style="width:100%; margin-top:14px;" onclick="addItemAndGoToForm('MANGGOCO Original', 85, 'original')">
+                Add Original to Cart
+              </button>
+            </div>
+          </article>
+
+          <!-- FLAVOR 2: SPICY -->
+          <article class="flavor-card">
+            <div>
+              <div class="flavor-top">
+                <span class="tag-chip chip-spicy">SPICY</span>
+                <span style="font-weight:700; font-size:0.85rem;">Sweet + Chili Kick</span>
+              </div>
+
+              <div class="flavor-photo-box">
+                <img
+                  id="spicy-img"
+                  src="spicy.jpg"
+                  alt="MANGGOCO Spicy Jar"
+                  onerror="setFallbackArt(this, 'spicy')"
+                />
+              </div>
+
+              <h3 style="margin-top:14px;">MANGGOCO Spicy</h3>
+              <p>Tamang tamis na may anghang kick para sa mga mahilig sa spicy.</p>
+            </div>
+
+            <div>
+              <div class="price-qty-row">
+                <span class="price-tag">₱90</span>
+                <div class="qty-stepper">
+                  <button type="button" onclick="adjustQty('spicy', -1)">−</button>
+                  <span id="qty-spicy" style="font-weight:800; min-width:16px; text-align:center;">1</span>
+                  <button type="button" onclick="adjustQty('spicy', 1)">+</button>
+                </div>
+              </div>
+              <button type="button" class="btn-retro btn-white" style="width:100%; margin-top:14px; background:#ffe7c2;" onclick="addItemAndGoToForm('MANGGOCO Spicy', 90, 'spicy')">
+                Add Spicy to Cart
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section id="about" class="section-block">
+        <div class="about-card">
+          <div class="section-head" style="margin-bottom:12px;">
+            <h2>About MANGGOCO</h2>
+            <p>Gawa sa mango at coconut blend—available sa Original at Spicy.</p>
+          </div>
+
+          <div class="about-features">
+            <div class="mini-box">
+              <h3>🥭 Golden Mango</h3>
+              <p>Matamis at masarap na mango flavor sa bawat tikim.</p>
+            </div>
+            <div class="mini-box">
+              <h3>✨ Creamy Blend</h3>
+              <p>Smooth at malinamnam na timpla na bagay sa snack time.</p>
+            </div>
+            <div class="mini-box">
+              <h3>🌶️ Original &amp; Spicy</h3>
+              <p>Pumili sa sweet Original o may anghang na Spicy.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OFFICIAL PAGE / SOCIAL MEDIA -->
+      <section id="official-page" class="section-block">
+        <div class="section-head">
+          <h2>Official Page &amp; Socials</h2>
+          <p>Bisitahin ang official page at social accounts ng MANGGOCO.</p>
         </div>
 
-        <div class="about-features">
-          <div class="mini-box">
-            <h3>🥭 Golden Mango</h3>
-            <p>Matamis at masarap na mango flavor sa bawat tikim.</p>
+        <div class="links-row">
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-box">
+            <strong>📘 Facebook Official Page</strong>
+            <span style="color:var(--espresso-soft); font-size:0.9rem;">@ManggocoOfficial</span>
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-box">
+            <strong>📸 Instagram</strong>
+            <span style="color:var(--espresso-soft); font-size:0.9rem;">@manggoco.ph</span>
+          </a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-box">
+            <strong>🎵 TikTok</strong>
+            <span style="color:var(--espresso-soft); font-size:0.9rem;">@manggoco.treats</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 2: CHECKOUT ORDER FORM ==================== -->
+    <div id="checkout-view" class="view-section">
+      <div class="checkout-wrapper">
+        <div class="checkout-topbar">
+          <button type="button" class="btn-retro btn-white" onclick="switchTab('store', 'buy')">
+            ← Back to Menu / Add More
+          </button>
+          <span class="eyebrow-badge" style="margin-bottom:0;">📝 Customer Order Form</span>
+        </div>
+
+        <div class="checkout-grid">
+          <!-- CUSTOMER DETAILS FORM -->
+          <div class="checkout-card">
+            <h2>Complete Your Order</h2>
+            <p class="checkout-sub">Ilagay ang iyong detalye para maproseso ang MANGGOCO order mo.</p>
+
+            <form id="order-form" onsubmit="submitOrderForm(event)">
+              <div class="form-group">
+                <label for="cust-name">Full Name *</label>
+                <input
+                  type="text"
+                  id="cust-name"
+                  class="form-control"
+                  placeholder="Halimbawa: Juan Dela Cruz"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="cust-address">Full Address *</label>
+                <textarea
+                  id="cust-address"
+                  class="form-control"
+                  placeholder="House No., Street, Subdivision/Barangay, City, Province & Landmark"
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Payment Method *</label>
+                <div class="payment-options">
+                  <label class="pay-option">
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      value="Cash on Delivery (COD)"
+                      checked
+                      onchange="toggleGcashBox()"
+                    />
+                    <span class="pay-box">💵 COD (Cash on Delivery)</span>
+                  </label>
+
+                  <label class="pay-option">
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      value="GCash"
+                      onchange="toggleGcashBox()"
+                    />
+                    <span class="pay-box">📱 GCash</span>
+                  </label>
+                </div>
+
+                <div id="gcash-info" class="gcash-info-box">
+                  <strong>GCash Payment Details:</strong><br />
+                  Account Name: <strong>MANGGOCO Official</strong> • Number: <strong>0917-000-0000</strong><br />
+                  <small>Pwede mong ilagay ang GCash Reference No. sa Additional Notes sa ibaba.</small>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="cust-notes">Additional Notes (Optional)</label>
+                <textarea
+                  id="cust-notes"
+                  class="form-control"
+                  placeholder="Halimbawa: Landmark malapit sa gate, tawagan pagdating, o GCash Ref No."
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn-retro btn-gold" style="width:100%; font-size:1.08rem;">
+                Place MANGGOCO Order
+              </button>
+            </form>
           </div>
-          <div class="mini-box">
-            <h3>✨ Creamy Blend</h3>
-            <p>Smooth at malinamnam na timpla na bagay sa snack time.</p>
-          </div>
-          <div class="mini-box">
-            <h3>🌶️ Original &amp; Spicy</h3>
-            <p>Pumili sa sweet Original o may anghang na Spicy.</p>
+
+          <!-- ORDER SUMMARY CARD -->
+          <div class="checkout-card">
+            <h2>Order Summary</h2>
+            <p class="checkout-sub">I-check ang napiling flavors bago i-submit.</p>
+
+            <div id="checkout-items-list" class="summary-items"></div>
+
+            <div class="summary-total-box">
+              <span>Total Amount:</span>
+              <span id="checkout-total">₱0</span>
+            </div>
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- OFFICIAL PAGE / SOCIAL MEDIA -->
-    <section id="official-page" class="section-block">
-      <div class="section-head">
-        <h2>Official Page &amp; Socials</h2>
-        <p>Bisitahin ang official page at social accounts ng MANGGOCO.</p>
-      </div>
-
-      <div class="links-row">
-        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-box">
-          <strong>📘 Facebook Official Page</strong>
-          <span style="color:var(--espresso-soft); font-size:0.9rem;">@ManggocoOfficial</span>
-        </a>
-        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-box">
-          <strong>📸 Instagram</strong>
-          <span style="color:var(--espresso-soft); font-size:0.9rem;">@manggoco.ph</span>
-        </a>
-        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-box">
-          <strong>🎵 TikTok</strong>
-          <span style="color:var(--espresso-soft); font-size:0.9rem;">@manggoco.treats</span>
-        </a>
-      </div>
-    </section>
+    </div>
   </main>
 
-  <!-- CART DRAWER -->
-  <div class="drawer-backdrop" id="drawer-backdrop" onclick="if(event.target.id==='drawer-backdrop') toggleDrawer()">
-    <aside class="drawer-panel">
-      <div>
-        <div class="drawer-head">
-          <h3 style="font-size:1.3rem;">🛒 Your MANGGOCO Cart</h3>
-          <button type="button" class="close-btn" onclick="toggleDrawer()">✕</button>
-        </div>
-        <div class="drawer-list" id="drawer-list">
-          <p style="text-align:center; color:var(--espresso-soft); margin-top:32px; font-weight:600;">
-            Wala pang laman ang cart mo. Pumili ng Original o Spicy!
-          </p>
-        </div>
-      </div>
+  <!-- ORDER CONFIRMATION RECEIPT MODAL -->
+  <div id="receipt-modal" class="modal-backdrop" onclick="if(event.target.id==='receipt-modal') closeReceipt()">
+    <div class="receipt-card">
+      <div class="eyebrow-badge" style="margin-bottom:12px;">✅ Order Submitted!</div>
+      <h2 style="font-size:1.8rem; margin-bottom:4px;">Salamat sa pag-order!</h2>
+      <p style="color:var(--espresso-soft); font-size:0.94rem; font-weight:600;">
+        Na-record na ang detalye ng iyong MANGGOCO order.
+      </p>
 
-      <div class="drawer-foot">
-        <div class="drawer-total">
-          <span>Total:</span>
-          <span id="drawer-total">₱0</span>
-        </div>
-        <button type="button" class="btn-retro btn-gold" style="width:100%;" onclick="placeOrder()">
-          Order Now
-        </button>
-      </div>
-    </aside>
+      <div id="receipt-content" class="receipt-details"></div>
+
+      <button type="button" class="btn-retro btn-gold" style="width:100%;" onclick="closeReceipt()">
+        Done &amp; Back to Home
+      </button>
+    </div>
   </div>
 
   <script>
@@ -780,12 +1012,10 @@
         hero: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">
           <rect width="640" height="420" fill="#463934"/>
           <ellipse cx="320" cy="375" rx="235" ry="26" fill="#2A211E"/>
-          <!-- Left Jar -->
           <rect x="135" y="145" width="155" height="195" rx="34" fill="#E3C738" stroke="#3B1F14" stroke-width="5"/>
           <path d="M128 145 Q212 115 297 145 L292 172 Q212 155 133 172 Z" fill="#FFFDF8" stroke="#3B1F14" stroke-width="4"/>
           <rect x="148" y="210" width="130" height="75" rx="14" fill="#F7B519" stroke="#3B1F14" stroke-width="3"/>
           <text x="213" y="254" font-family="Arial, sans-serif" font-weight="900" font-size="18" fill="#3B1F14" text-anchor="middle">MANGGOCO</text>
-          <!-- Right Jar -->
           <rect x="335" y="130" width="175" height="215" rx="38" fill="#F5CE28" stroke="#3B1F14" stroke-width="5"/>
           <path d="M326 132 Q422 98 518 132 L512 162 Q422 142 332 162 Z" fill="#FFFDF8" stroke="#3B1F14" stroke-width="4"/>
           <ellipse cx="422" cy="242" rx="72" ry="44" fill="#F7B519" stroke="#FFFDF8" stroke-width="4"/>
@@ -815,12 +1045,35 @@
     const qtyMap = { original: 1, spicy: 1 };
     let cartItems = [];
 
+    function switchTab(tabName, sectionId = null) {
+      const storeView = document.getElementById('store-view');
+      const checkoutView = document.getElementById('checkout-view');
+
+      if (tabName === 'checkout') {
+        storeView.classList.remove('active');
+        checkoutView.classList.add('active');
+        renderCheckoutSummary();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        checkoutView.classList.remove('active');
+        storeView.classList.add('active');
+        if (sectionId) {
+          const target = document.getElementById(sectionId);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+    }
+
     function adjustQty(flavor, delta) {
       qtyMap[flavor] = Math.max(1, qtyMap[flavor] + delta);
       document.getElementById(`qty-${flavor}`).textContent = qtyMap[flavor];
     }
 
-    function addItem(name, price, flavor) {
+    function addItemAndGoToForm(name, price, flavor) {
       const qty = qtyMap[flavor];
       const existing = cartItems.find(item => item.name === name);
       if (existing) {
@@ -830,62 +1083,102 @@
       }
       qtyMap[flavor] = 1;
       document.getElementById(`qty-${flavor}`).textContent = 1;
-      renderCart();
-      toggleDrawer(true);
+      updateBadge();
+      switchTab('checkout');
     }
 
-    function removeItem(index) {
-      cartItems.splice(index, 1);
-      renderCart();
+    function changeCheckoutItemQty(index, delta) {
+      cartItems[index].qty += delta;
+      if (cartItems[index].qty <= 0) {
+        cartItems.splice(index, 1);
+      }
+      updateBadge();
+      renderCheckoutSummary();
     }
 
-    function renderCart() {
-      const list = document.getElementById('drawer-list');
-      const badge = document.getElementById('cart-badge');
-      const totalEl = document.getElementById('drawer-total');
-
+    function updateBadge() {
       const totalQty = cartItems.reduce((sum, i) => sum + i.qty, 0);
-      const totalPrice = cartItems.reduce((sum, i) => sum + i.price * i.qty, 0);
+      document.getElementById('cart-badge').textContent = totalQty;
+    }
 
-      badge.textContent = totalQty;
+    function renderCheckoutSummary() {
+      const listEl = document.getElementById('checkout-items-list');
+      const totalEl = document.getElementById('checkout-total');
+
+      const totalPrice = cartItems.reduce((sum, i) => sum + i.price * i.qty, 0);
       totalEl.textContent = `₱${totalPrice}`;
 
       if (!cartItems.length) {
-        list.innerHTML = `<p style="text-align:center; color:var(--espresso-soft); margin-top:32px; font-weight:600;">Wala pang laman ang cart mo. Pumili ng Original o Spicy!</p>`;
+        listEl.innerHTML = `
+          <div style="text-align:center; padding:22px 12px; border:2px dashed rgba(59,31,20,0.3); border-radius:16px;">
+            <p style="color:var(--espresso-soft); font-weight:700; margin-bottom:12px;">Wala pang item sa order mo.</p>
+            <button type="button" class="btn-retro btn-gold" onclick="switchTab('store', 'buy')">Pumili ng Flavor</button>
+          </div>
+        `;
         return;
       }
 
-      list.innerHTML = cartItems.map((item, i) => `
-        <div class="drawer-item">
+      listEl.innerHTML = cartItems.map((item, idx) => `
+        <div class="summary-item-row">
           <div>
-            <div style="font-family:'Fredoka',sans-serif; font-weight:600;">${item.name}</div>
-            <div style="font-size:0.88rem; color:var(--espresso-soft); font-weight:700;">${item.qty} × ₱${item.price} = ₱${item.qty * item.price}</div>
+            <div style="font-family:'Fredoka',sans-serif; font-weight:600; font-size:1.05rem;">${item.name}</div>
+            <div style="font-size:0.86rem; color:var(--espresso-soft); font-weight:700;">₱${item.price} each • Subtotal: ₱${item.price * item.qty}</div>
           </div>
-          <button type="button" class="remove-chip" onclick="removeItem(${i})">Remove</button>
+          <div class="summary-controls">
+            <button type="button" class="mini-qty-btn" onclick="changeCheckoutItemQty(${idx}, -1)">−</button>
+            <span style="font-weight:800; min-width:18px; text-align:center;">${item.qty}</span>
+            <button type="button" class="mini-qty-btn" onclick="changeCheckoutItemQty(${idx}, 1)">+</button>
+          </div>
         </div>
       `).join('');
     }
 
-    function toggleDrawer(forceOpen = null) {
-      const backdrop = document.getElementById('drawer-backdrop');
-      if (forceOpen === true) {
-        backdrop.classList.add('open');
+    function toggleGcashBox() {
+      const selected = document.querySelector('input[name="paymentMethod"]:checked').value;
+      const gcashBox = document.getElementById('gcash-info');
+      if (selected === 'GCash') {
+        gcashBox.classList.add('visible');
       } else {
-        backdrop.classList.toggle('open');
+        gcashBox.classList.remove('visible');
       }
     }
 
-    function placeOrder() {
+    function submitOrderForm(event) {
+      event.preventDefault();
+
       if (!cartItems.length) {
-        alert('Mag-add muna ng Original o Spicy MANGGOCO sa cart.');
+        alert('Pumili muna ng kahit isang MANGGOCO flavor bago mag-submit ng order.');
+        switchTab('store', 'buy');
         return;
       }
-      const summary = cartItems.map(i => `${i.qty}x ${i.name}`).join(', ');
-      const total = document.getElementById('drawer-total').textContent;
-      alert(`Order Summary:\n${summary}\nTotal: ${total}\n\nSalamat sa pag-order sa MANGGOCO!`);
+
+      const fullName = document.getElementById('cust-name').value.trim();
+      const fullAddress = document.getElementById('cust-address').value.trim();
+      const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+      const notes = document.getElementById('cust-notes').value.trim() || 'None';
+      const total = document.getElementById('checkout-total').textContent;
+      const itemsText = cartItems.map(i => `${i.qty}x ${i.name} (₱${i.qty * i.price})`).join('<br>');
+
+      document.getElementById('receipt-content').innerHTML = `
+        <div><strong>Full Name:</strong> ${fullName}</div>
+        <div><strong>Full Address:</strong> ${fullAddress}</div>
+        <div><strong>Payment Method:</strong> ${paymentMethod}</div>
+        <div><strong>Additional Notes:</strong> ${notes}</div>
+        <hr style="border:none; border-top:1.5px dashed rgba(59,31,20,0.3); margin:4px 0;">
+        <div><strong>Items Ordered:</strong><br>${itemsText}</div>
+        <div style="font-family:'Fredoka',sans-serif; font-size:1.15rem; margin-top:4px;"><strong>Total:</strong> ${total}</div>
+      `;
+
+      document.getElementById('receipt-modal').classList.add('open');
+    }
+
+    function closeReceipt() {
+      document.getElementById('receipt-modal').classList.remove('open');
+      document.getElementById('order-form').reset();
+      toggleGcashBox();
       cartItems = [];
-      renderCart();
-      toggleDrawer(false);
+      updateBadge();
+      switchTab('store', 'home');
     }
   </script>
 </body>
