@@ -18,7 +18,6 @@
       --espresso: #3B1F14;
       --espresso-soft: #6A4637;
       --mint-badge: #B9E2A8;
-      --gcash-blue: #007DFE;
       --border-thick: 2.5px solid var(--espresso);
       --shadow-hard: 0 4px 0 var(--espresso);
       --shadow-frame: 8px 9px 0 var(--espresso);
@@ -114,8 +113,18 @@
       transform: translateY(-2px);
     }
 
+    .auth-pill {
+      background: #FFF3D6;
+      gap: 6px;
+    }
+
+    .auth-pill.logged-in {
+      background: var(--mint-badge);
+    }
+
     .cart-pill {
       background: var(--mango-yellow);
+      cursor: pointer;
       gap: 6px;
     }
 
@@ -654,7 +663,7 @@
       font-weight: 700;
     }
 
-    /* RECEIPT MODAL */
+    /* MODALS (AUTH & RECEIPT) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -670,14 +679,74 @@
       display: flex;
     }
 
+    .auth-card,
     .receipt-card {
       width: 100%;
-      max-width: 460px;
+      max-width: 430px;
       background: var(--bg-card);
       border: 3px solid var(--espresso);
       border-radius: 28px;
       padding: 28px;
       box-shadow: var(--shadow-frame);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--espresso);
+      background: var(--bg-cream);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .auth-switch-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .auth-tab-btn {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--espresso);
+      background: var(--bg-cream);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .auth-tab-btn.active {
+      background: var(--mango-yellow);
+      box-shadow: 0 3px 0 var(--espresso);
+    }
+
+    .auth-msg {
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--espresso);
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .auth-msg.error {
+      display: block;
+      background: #ffe1dc;
+      color: var(--spicy-red);
+    }
+
+    .auth-msg.success {
+      display: block;
+      background: #dff6d6;
+      color: var(--espresso);
     }
 
     .receipt-details {
@@ -721,6 +790,9 @@
       <button type="button" class="nav-pill" onclick="switchTab('store', 'about')">ABOUT</button>
       <button type="button" class="nav-pill" onclick="switchTab('store', 'buy')">BUY</button>
       <button type="button" class="nav-pill" onclick="switchTab('store', 'official-page')">OFFICIAL PAGE</button>
+      <button type="button" id="auth-nav-btn" class="nav-pill auth-pill" onclick="handleAuthNavClick()">
+        👤 LOG IN / SIGN UP
+      </button>
       <button type="button" class="nav-pill cart-pill" onclick="switchTab('checkout')">
         🛒 CHECKOUT <span class="cart-count" id="cart-badge">0</span>
       </button>
@@ -988,6 +1060,55 @@
     </div>
   </main>
 
+  <!-- LOG IN / SIGN UP MODAL (USERNAME & PASSWORD ONLY) -->
+  <div id="auth-modal" class="modal-backdrop" onclick="if(event.target.id==='auth-modal') closeAuthModal()">
+    <div class="auth-card">
+      <button type="button" class="modal-close" onclick="closeAuthModal()">✕</button>
+      <div class="eyebrow-badge" style="margin-bottom:12px;">🥭 MANGGOCO Account</div>
+      <h2 id="auth-title" style="font-size:1.75rem; margin-bottom:4px;">Sign Up</h2>
+      <p id="auth-subtitle" style="color:var(--espresso-soft); font-size:0.9rem; font-weight:600; margin-bottom:18px;">
+        Ilagay lang ang username at password na gusto mo.
+      </p>
+
+      <div class="auth-switch-row">
+        <button type="button" id="tab-signup" class="auth-tab-btn active" onclick="setAuthMode('signup')">Sign Up</button>
+        <button type="button" id="tab-login" class="auth-tab-btn" onclick="setAuthMode('login')">Log In</button>
+      </div>
+
+      <div id="auth-msg" class="auth-msg"></div>
+
+      <form id="auth-form" onsubmit="submitAuthForm(event)">
+        <div class="form-group">
+          <label for="auth-username">Username</label>
+          <input
+            type="text"
+            id="auth-username"
+            class="form-control"
+            placeholder="Piliin ang username mo"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <input
+            type="password"
+            id="auth-password"
+            class="form-control"
+            placeholder="Ilagay ang password mo"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <button type="submit" id="auth-submit-btn" class="btn-retro btn-gold" style="width:100%;">
+          Create Account
+        </button>
+      </form>
+    </div>
+  </div>
+
   <!-- ORDER CONFIRMATION RECEIPT MODAL -->
   <div id="receipt-modal" class="modal-backdrop" onclick="if(event.target.id==='receipt-modal') closeReceipt()">
     <div class="receipt-card">
@@ -1042,6 +1163,130 @@
       imgEl.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svgs[type]);
     }
 
+    /* ==================== AUTH (USERNAME & PASSWORD ONLY) ==================== */
+    let authMode = 'signup';
+
+    function getUsers() {
+      try {
+        return JSON.parse(localStorage.getItem('manggoco_users') || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem('manggoco_users', JSON.stringify(users));
+    }
+
+    function getCurrentUser() {
+      return localStorage.getItem('manggoco_current_user') || '';
+    }
+
+    function setCurrentUser(username) {
+      if (username) {
+        localStorage.setItem('manggoco_current_user', username);
+      } else {
+        localStorage.removeItem('manggoco_current_user');
+      }
+      renderAuthButton();
+    }
+
+    function renderAuthButton() {
+      const btn = document.getElementById('auth-nav-btn');
+      const user = getCurrentUser();
+      if (user) {
+        btn.textContent = `👤 @${user} (Log Out)`;
+        btn.classList.add('logged-in');
+      } else {
+        btn.textContent = '👤 LOG IN / SIGN UP';
+        btn.classList.remove('logged-in');
+      }
+    }
+
+    function handleAuthNavClick() {
+      if (getCurrentUser()) {
+        setCurrentUser('');
+        return;
+      }
+      openAuthModal('signup');
+    }
+
+    function openAuthModal(mode = 'signup') {
+      setAuthMode(mode);
+      document.getElementById('auth-modal').classList.add('open');
+      setTimeout(() => document.getElementById('auth-username').focus(), 60);
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').classList.remove('open');
+      hideAuthMsg();
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      hideAuthMsg();
+      const isSignup = mode === 'signup';
+      document.getElementById('tab-signup').classList.toggle('active', isSignup);
+      document.getElementById('tab-login').classList.toggle('active', !isSignup);
+      document.getElementById('auth-title').textContent = isSignup ? 'Sign Up' : 'Log In';
+      document.getElementById('auth-subtitle').textContent = isSignup
+        ? 'Ilagay lang ang username at password na gusto mo.'
+        : 'Ilagay ang iyong username at password.';
+      document.getElementById('auth-submit-btn').textContent = isSignup ? 'Create Account' : 'Log In';
+    }
+
+    function showAuthMsg(text, type) {
+      const box = document.getElementById('auth-msg');
+      box.textContent = text;
+      box.className = `auth-msg ${type}`;
+    }
+
+    function hideAuthMsg() {
+      const box = document.getElementById('auth-msg');
+      box.textContent = '';
+      box.className = 'auth-msg';
+    }
+
+    function submitAuthForm(event) {
+      event.preventDefault();
+      const username = document.getElementById('auth-username').value.trim();
+      const password = document.getElementById('auth-password').value;
+
+      if (!username || !password) {
+        showAuthMsg('Pakilagay ang username at password.', 'error');
+        return;
+      }
+
+      const users = getUsers();
+
+      if (authMode === 'signup') {
+        if (users[username]) {
+          showAuthMsg('May gumagamit na ng username na iyan. Mag-Log In o pumili ng iba.', 'error');
+          return;
+        }
+        users[username] = password;
+        saveUsers(users);
+        setCurrentUser(username);
+        showAuthMsg(`Account created! Naka-log in ka na bilang @${username}.`, 'success');
+        setTimeout(() => {
+          document.getElementById('auth-form').reset();
+          closeAuthModal();
+        }, 700);
+      } else {
+        if (!users[username] || users[username] !== password) {
+          showAuthMsg('Mali ang username o password.', 'error');
+          return;
+        }
+        setCurrentUser(username);
+        showAuthMsg(`Welcome back, @${username}!`, 'success');
+        setTimeout(() => {
+          document.getElementById('auth-form').reset();
+          closeAuthModal();
+        }, 700);
+      }
+    }
+
+    /* ==================== STORE & CHECKOUT ==================== */
     const qtyMap = { original: 1, spicy: 1 };
     let cartItems = [];
 
@@ -1158,8 +1403,10 @@
       const notes = document.getElementById('cust-notes').value.trim() || 'None';
       const total = document.getElementById('checkout-total').textContent;
       const itemsText = cartItems.map(i => `${i.qty}x ${i.name} (₱${i.qty * i.price})`).join('<br>');
+      const activeUser = getCurrentUser();
 
       document.getElementById('receipt-content').innerHTML = `
+        ${activeUser ? `<div><strong>Account:</strong> @${activeUser}</div>` : ''}
         <div><strong>Full Name:</strong> ${fullName}</div>
         <div><strong>Full Address:</strong> ${fullAddress}</div>
         <div><strong>Payment Method:</strong> ${paymentMethod}</div>
@@ -1180,6 +1427,8 @@
       updateBadge();
       switchTab('store', 'home');
     }
+
+    renderAuthButton();
   </script>
 </body>
 </html>
