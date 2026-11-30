@@ -13,6 +13,7 @@
       --bg-card: #FFFDF8;
       --mango-yellow: #F7B519;
       --mango-deep: #E58E17;
+      --coconut-cream: #FFF8E6;
       --spicy-orange: #FF6B2B;
       --spicy-red: #D93829;
       --espresso: #3B1F14;
@@ -44,6 +45,24 @@
       font-family: 'Fredoka', sans-serif;
     }
 
+    /* MANGO + COCONUT BLEND PARA SA LAHAT NG "MANGGOCO" TEXT */
+    .manggoco-word {
+      display: inline-block;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      background: linear-gradient(180deg, #FFD338 0%, #F7A81B 48%, #FFF7E0 56%, #F3B32A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 1.45px var(--espresso);
+      filter: drop-shadow(0 2px 0 rgba(59, 31, 20, 0.35));
+    }
+
+    .hero h1 .manggoco-word {
+      -webkit-text-stroke: 2.1px var(--espresso);
+      filter: drop-shadow(0 3px 0 rgba(59, 31, 20, 0.4));
+    }
+
     /* HEADER / NAV */
     header {
       max-width: 1180px;
@@ -65,22 +84,27 @@
       cursor: pointer;
     }
 
-    .brand-icon {
-      width: 38px;
-      height: 38px;
+    /* CUSTOM MANGO DESIGN SA TABI NG LOGO */
+    .brand-mango-badge {
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      background: linear-gradient(145deg, #FFD24C, var(--mango-deep));
+      background: linear-gradient(145deg, #FFFDF7 0%, #FBE7B2 100%);
       border: var(--border-thick);
-      box-shadow: 0 2px 0 var(--espresso);
+      box-shadow: 0 3px 0 var(--espresso);
       display: grid;
       place-items: center;
-      font-size: 1.15rem;
+      padding: 5px;
+      transition: transform 0.15s ease;
+    }
+
+    .brand-link:hover .brand-mango-badge {
+      transform: rotate(-8deg) scale(1.05);
     }
 
     .brand-name {
-      font-size: 1.45rem;
+      font-size: 1.65rem;
       font-weight: 700;
-      letter-spacing: 0.4px;
     }
 
     .nav-group {
@@ -177,7 +201,7 @@
 
     .hero h1 {
       font-size: clamp(2.8rem, 5.2vw, 4.35rem);
-      line-height: 1.03;
+      line-height: 1.05;
       font-weight: 700;
       color: var(--espresso);
       margin-bottom: 26px;
@@ -743,6 +767,12 @@
       color: var(--spicy-red);
     }
 
+    .auth-msg.info {
+      display: block;
+      background: #FFF3D6;
+      color: var(--espresso);
+    }
+
     .auth-msg.success {
       display: block;
       background: #dff6d6;
@@ -781,8 +811,23 @@
   <!-- TOP NAVIGATION -->
   <header>
     <a onclick="switchTab('store', 'home')" class="brand-link">
-      <span class="brand-icon">🥭</span>
-      <span class="brand-name">MANGGOCO</span>
+      <!-- CUSTOM MANGO DESIGN LOGO -->
+      <span class="brand-mango-badge" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="30" height="30" xmlns="http://www.w3.org/2000/svg">
+          <path d="M33 15 C36 8, 46 7, 51 12 C46 18, 39 19, 33 15 Z" fill="#6BBF59" stroke="#3B1F14" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M31 16 C31 11, 28 8, 25 8" fill="none" stroke="#3B1F14" stroke-width="3" stroke-linecap="round"/>
+          <path d="M31 16 C44 16, 51 27, 47 41 C43 52, 29 57, 19 52 C11 48, 11 38, 17 31 C22 25, 22 16, 31 16 Z" fill="url(#mangoGrad)" stroke="#3B1F14" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M23 27 C20 32, 19 38, 22 43" fill="none" stroke="#FFFDF6" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+          <defs>
+            <linearGradient id="mangoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFE066"/>
+              <stop offset="55%" stop-color="#F7B519"/>
+              <stop offset="100%" stop-color="#FFF4D2"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span class="brand-name"><span class="manggoco-word">MANGGOCO</span></span>
     </a>
 
     <nav class="nav-group">
@@ -793,7 +838,7 @@
       <button type="button" id="auth-nav-btn" class="nav-pill auth-pill" onclick="handleAuthNavClick()">
         👤 LOG IN / SIGN UP
       </button>
-      <button type="button" class="nav-pill cart-pill" onclick="switchTab('checkout')">
+      <button type="button" class="nav-pill cart-pill" onclick="handleCheckoutClick()">
         🛒 CHECKOUT <span class="cart-count" id="cart-badge">0</span>
       </button>
     </nav>
@@ -806,7 +851,7 @@
       <section id="home" class="hero">
         <div>
           <div class="eyebrow-badge">✨ Order online</div>
-          <h1>Taste the <span class="gold-word">gold</span><br />of MANGGOCO.</h1>
+          <h1>Taste the <span class="gold-word">gold</span><br />of <span class="manggoco-word">MANGGOCO</span>.</h1>
           <div class="hero-actions">
             <a href="#buy" class="btn-retro btn-gold">Order now</a>
             <a href="#about" class="btn-retro btn-white">About us</a>
@@ -830,8 +875,8 @@
       <!-- BUY SECTION (2 FLAVORS: ORIGINAL & SPICY) -->
       <section id="buy" class="section-block">
         <div class="section-head">
-          <h2>Pick Your MANGGOCO Flavor</h2>
-          <p>Pumili ng flavor at i-click ang Add to Cart para pumunta sa order form.</p>
+          <h2>Pick Your <span class="manggoco-word">MANGGOCO</span> Flavor</h2>
+          <p>Mag-sign up o mag-log in muna bago mag-add to cart at mag-place ng order.</p>
         </div>
 
         <div class="buy-grid">
@@ -852,7 +897,7 @@
                 />
               </div>
 
-              <h3 style="margin-top:14px;">MANGGOCO Original</h3>
+              <h3 style="margin-top:14px;"><span class="manggoco-word">MANGGOCO</span> Original</h3>
               <p>Classic sweet mango-coconut flavor na swak sa panlasa ng lahat.</p>
             </div>
 
@@ -888,7 +933,7 @@
                 />
               </div>
 
-              <h3 style="margin-top:14px;">MANGGOCO Spicy</h3>
+              <h3 style="margin-top:14px;"><span class="manggoco-word">MANGGOCO</span> Spicy</h3>
               <p>Tamang tamis na may anghang kick para sa mga mahilig sa spicy.</p>
             </div>
 
@@ -913,7 +958,7 @@
       <section id="about" class="section-block">
         <div class="about-card">
           <div class="section-head" style="margin-bottom:12px;">
-            <h2>About MANGGOCO</h2>
+            <h2>About <span class="manggoco-word">MANGGOCO</span></h2>
             <p>Gawa sa mango at coconut blend—available sa Original at Spicy.</p>
           </div>
 
@@ -938,7 +983,7 @@
       <section id="official-page" class="section-block">
         <div class="section-head">
           <h2>Official Page &amp; Socials</h2>
-          <p>Bisitahin ang official page at social accounts ng MANGGOCO.</p>
+          <p>Bisitahin ang official page at social accounts ng <span class="manggoco-word">MANGGOCO</span>.</p>
         </div>
 
         <div class="links-row">
@@ -972,7 +1017,7 @@
           <!-- CUSTOMER DETAILS FORM -->
           <div class="checkout-card">
             <h2>Complete Your Order</h2>
-            <p class="checkout-sub">Ilagay ang iyong detalye para maproseso ang MANGGOCO order mo.</p>
+            <p class="checkout-sub">Ilagay ang iyong detalye para maproseso ang <span class="manggoco-word">MANGGOCO</span> order mo.</p>
 
             <form id="order-form" onsubmit="submitOrderForm(event)">
               <div class="form-group">
@@ -1038,7 +1083,7 @@
               </div>
 
               <button type="submit" class="btn-retro btn-gold" style="width:100%; font-size:1.08rem;">
-                Place MANGGOCO Order
+                Place Order
               </button>
             </form>
           </div>
@@ -1064,7 +1109,7 @@
   <div id="auth-modal" class="modal-backdrop" onclick="if(event.target.id==='auth-modal') closeAuthModal()">
     <div class="auth-card">
       <button type="button" class="modal-close" onclick="closeAuthModal()">✕</button>
-      <div class="eyebrow-badge" style="margin-bottom:12px;">🥭 MANGGOCO Account</div>
+      <div class="eyebrow-badge" style="margin-bottom:12px;">🥭 <span class="manggoco-word">MANGGOCO</span> Account</div>
       <h2 id="auth-title" style="font-size:1.75rem; margin-bottom:4px;">Sign Up</h2>
       <p id="auth-subtitle" style="color:var(--espresso-soft); font-size:0.9rem; font-weight:600; margin-bottom:18px;">
         Ilagay lang ang username at password na gusto mo.
@@ -1115,7 +1160,7 @@
       <div class="eyebrow-badge" style="margin-bottom:12px;">✅ Order Submitted!</div>
       <h2 style="font-size:1.8rem; margin-bottom:4px;">Salamat sa pag-order!</h2>
       <p style="color:var(--espresso-soft); font-size:0.94rem; font-weight:600;">
-        Na-record na ang detalye ng iyong MANGGOCO order.
+        Na-record na ang detalye ng iyong <span class="manggoco-word">MANGGOCO</span> order.
       </p>
 
       <div id="receipt-content" class="receipt-details"></div>
@@ -1163,8 +1208,9 @@
       imgEl.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svgs[type]);
     }
 
-    /* ==================== AUTH (USERNAME & PASSWORD ONLY) ==================== */
+    /* ==================== AUTH (REQUIRED BEFORE ORDERING) ==================== */
     let authMode = 'signup';
+    let pendingOrderAction = null;
 
     function getUsers() {
       try {
@@ -1206,13 +1252,18 @@
     function handleAuthNavClick() {
       if (getCurrentUser()) {
         setCurrentUser('');
+        switchTab('store', 'home');
         return;
       }
+      pendingOrderAction = null;
       openAuthModal('signup');
     }
 
-    function openAuthModal(mode = 'signup') {
+    function openAuthModal(mode = 'signup', noticeText = '') {
       setAuthMode(mode);
+      if (noticeText) {
+        showAuthMsg(noticeText, 'info');
+      }
       document.getElementById('auth-modal').classList.add('open');
       setTimeout(() => document.getElementById('auth-username').focus(), 60);
     }
@@ -1268,10 +1319,6 @@
         saveUsers(users);
         setCurrentUser(username);
         showAuthMsg(`Account created! Naka-log in ka na bilang @${username}.`, 'success');
-        setTimeout(() => {
-          document.getElementById('auth-form').reset();
-          closeAuthModal();
-        }, 700);
       } else {
         if (!users[username] || users[username] !== password) {
           showAuthMsg('Mali ang username o password.', 'error');
@@ -1279,11 +1326,17 @@
         }
         setCurrentUser(username);
         showAuthMsg(`Welcome back, @${username}!`, 'success');
-        setTimeout(() => {
-          document.getElementById('auth-form').reset();
-          closeAuthModal();
-        }, 700);
       }
+
+      setTimeout(() => {
+        document.getElementById('auth-form').reset();
+        closeAuthModal();
+        if (typeof pendingOrderAction === 'function') {
+          const action = pendingOrderAction;
+          pendingOrderAction = null;
+          action();
+        }
+      }, 650);
     }
 
     /* ==================== STORE & CHECKOUT ==================== */
@@ -1295,6 +1348,11 @@
       const checkoutView = document.getElementById('checkout-view');
 
       if (tabName === 'checkout') {
+        if (!getCurrentUser()) {
+          pendingOrderAction = () => switchTab('checkout');
+          openAuthModal('signup', 'Mag-Sign Up o Log In muna bago mag-checkout at umorder.');
+          return;
+        }
         storeView.classList.remove('active');
         checkoutView.classList.add('active');
         renderCheckoutSummary();
@@ -1313,12 +1371,22 @@
       }
     }
 
+    function handleCheckoutClick() {
+      switchTab('checkout');
+    }
+
     function adjustQty(flavor, delta) {
       qtyMap[flavor] = Math.max(1, qtyMap[flavor] + delta);
       document.getElementById(`qty-${flavor}`).textContent = qtyMap[flavor];
     }
 
     function addItemAndGoToForm(name, price, flavor) {
+      if (!getCurrentUser()) {
+        pendingOrderAction = () => addItemAndGoToForm(name, price, flavor);
+        openAuthModal('signup', 'Kailangan munang mag-Sign Up o Log In bago ka makapag-order!');
+        return;
+      }
+
       const qty = qtyMap[flavor];
       const existing = cartItems.find(item => item.name === name);
       if (existing) {
@@ -1391,6 +1459,12 @@
     function submitOrderForm(event) {
       event.preventDefault();
 
+      const activeUser = getCurrentUser();
+      if (!activeUser) {
+        openAuthModal('signup', 'Mag-Sign Up o Log In muna bago mag-submit ng order.');
+        return;
+      }
+
       if (!cartItems.length) {
         alert('Pumili muna ng kahit isang MANGGOCO flavor bago mag-submit ng order.');
         switchTab('store', 'buy');
@@ -1403,10 +1477,9 @@
       const notes = document.getElementById('cust-notes').value.trim() || 'None';
       const total = document.getElementById('checkout-total').textContent;
       const itemsText = cartItems.map(i => `${i.qty}x ${i.name} (₱${i.qty * i.price})`).join('<br>');
-      const activeUser = getCurrentUser();
 
       document.getElementById('receipt-content').innerHTML = `
-        ${activeUser ? `<div><strong>Account:</strong> @${activeUser}</div>` : ''}
+        <div><strong>Account:</strong> @${activeUser}</div>
         <div><strong>Full Name:</strong> ${fullName}</div>
         <div><strong>Full Address:</strong> ${fullAddress}</div>
         <div><strong>Payment Method:</strong> ${paymentMethod}</div>
